@@ -2,7 +2,7 @@
 
 **关掉刘海，看看你和 AI 想的是不是同一张脸。**
 
-[下载工具和教学包](https://github.com/juanmao233/live2d-workflow/releases/tag/v1.1.0-preview.2)　·　[第一期跟做](docs/first-review.md)　·　[两套教学素材](docs/teaching.md)　·　[为什么 45 项通过还会退稿](docs/cases.md)　·　[制作手册](manual/02_三道工序制作手册.md)　·　[命令与交接](manual/自动验收操作.md)
+[下载工具和教学包](https://github.com/juanmao233/live2d-workflow/releases/tag/v1.1.0)　·　[第一期跟做](docs/first-review.md)　·　[两套教学素材](docs/teaching.md)　·　[为什么 45 项通过还会退稿](docs/cases.md)　·　[制作手册](manual/02_三道工序制作手册.md)　·　[命令与交接](manual/自动验收操作.md)
 
 这是白山茶和赤镰流焰项目用过的一套本地制作流程。它把立绘从拆件、上色到绑定的工作拆成 **14 个阶段**，用 **45 项检查** 记录哪些问题已经核对过。你可以只用审片工具和表格，也可以让能读本地文件、看图、执行命令的 AI 逐步接手。
 
@@ -19,18 +19,20 @@
 
 使用本项目内容请保留原作者署名。开发者可自由修改或集成。**商用工作流功能只需保留署名并发一封联络邮件，发出即可，无需等待批准。** 有技术支持需求也欢迎来信。详见[使用许可](LICENSE.md)。
 
-## 先试一次视频里的撤发对照
+## 跟着 B 站第一期做撤发对照
 
-下载 [工作流便携包](https://github.com/juanmao233/live2d-workflow/releases/download/v1.1.0-preview.2/live2d-workflow-1.1.0-preview.2-deps.zip) 和 [赤镰流焰原画与模型](https://github.com/juanmao233/live2d-workflow/releases/download/v1.1.0-preview.2/C008-RedMoon-V11-model.zip)，合计约 28 MiB。完整解压，双击工作流里的 `00_从这里开始.html`，从角色包的 `03_Study` 依次选入 `A_188.png` 和 `B_188.png`。把滑杆拖到下巴，看看带发时想象的脸型和实际做出的脸型是否一致。
+下载 [工作流便携包](https://github.com/juanmao233/live2d-workflow/releases/download/v1.1.0/live2d-workflow-1.1.0-deps.zip) 和 [赤镰流焰原画与模型](https://github.com/juanmao233/live2d-workflow/releases/download/v1.1.0/C008-RedMoon-V11-model.zip)，合计约 26 MiB。完整解压，双击工作流里的 `00_从这里开始.html`，从角色包的 `03_Study` 依次选入 `A_188.png` 和 `B_188.png`。把滑杆拖到下巴，看看带发时想象的脸型和实际做出的脸型是否一致。
 
 | 教学角色 | 原画与运行模型 | 分层 PSD 与绑定学习资料 |
 | --- | --- | --- |
-| 赤镰流焰 V11 | [C008-RedMoon-V11-model.zip](https://github.com/juanmao233/live2d-workflow/releases/download/v1.1.0-preview.2/C008-RedMoon-V11-model.zip) · 约 27 MiB | [C008-RedMoon-V11-psd.zip](https://github.com/juanmao233/live2d-workflow/releases/download/v1.1.0-preview.2/C008-RedMoon-V11-psd.zip) · 约 174 MiB |
-| 白山茶 V57 | [C045-Camellia-V57-model.zip](https://github.com/juanmao233/live2d-workflow/releases/download/v1.1.0-preview.2/C045-Camellia-V57-model.zip) · 约 97 MiB | [C045-Camellia-V57-psd.zip](https://github.com/juanmao233/live2d-workflow/releases/download/v1.1.0-preview.2/C045-Camellia-V57-psd.zip) · 约 800 MiB |
+| 赤镰流焰 V11 | [C008-RedMoon-V11-model.zip](https://github.com/juanmao233/live2d-workflow/releases/download/v1.1.0/C008-RedMoon-V11-model.zip) · 约 25 MiB | [C008-RedMoon-V11-psd.zip](https://github.com/juanmao233/live2d-workflow/releases/download/v1.1.0/C008-RedMoon-V11-psd.zip) · 约 174 MiB |
+| 白山茶 V57 | [C045-Camellia-V57-model.zip](https://github.com/juanmao233/live2d-workflow/releases/download/v1.1.0/C045-Camellia-V57-model.zip) · 约 83 MiB | [C045-Camellia-V57-psd.zip](https://github.com/juanmao233/live2d-workflow/releases/download/v1.1.0/C045-Camellia-V57-psd.zip) · 约 800 MiB |
 
-[工作流源码包](https://github.com/juanmao233/live2d-workflow/releases/download/v1.1.0-preview.2/live2d-workflow-1.1.0-preview.2-source.zip)　·　[六份附件的 SHA-256 校验值](https://github.com/juanmao233/live2d-workflow/releases/download/v1.1.0-preview.2/SHA256SUMS.txt)
+[工作流源码包](https://github.com/juanmao233/live2d-workflow/releases/download/v1.1.0/live2d-workflow-1.1.0-source.zip)　·　[六份附件的 SHA-256 校验值](https://github.com/juanmao233/live2d-workflow/releases/download/v1.1.0/SHA256SUMS.txt)
 
-可以只下载感兴趣的附件。[教学包导览](docs/teaching.md)列出了各版 PSD、运行模型和编辑副本的对应关系。
+**VTube Studio 用户请用 v1.1.0 的模型包。** 旧版有 7 处未分配的屏幕按钮写成了 `0`，本版已改为 `-1`。白山茶的 **键盘 `N5` 招手，屏幕第 5 钮眨单眼**。视频拍摄时临时调过按钮。赤镰流焰的圆口保留键盘 `N7`。详见[按键对照和旧版升级说明](docs/teaching.md#vts)。
+
+两套 PSD 包与 [preview.2](https://github.com/juanmao233/live2d-workflow/releases/tag/v1.1.0-preview.2) 相同，已下载的可以沿用。[教学包导览](docs/teaching.md)列出了各版 PSD、运行模型和编辑副本的对应关系。
 
 ## 第一次用，从这里选一条
 
@@ -84,11 +86,11 @@ node flow.mjs audit --run FaceStudy01
 
 - 本项目提供任务调度、操作方法、模板、图片和工程文件核对、审片与交接记录。绘画、PSD 编辑、三维建模、绑定与编译需要自行准备制作能力。仓库不会自动调用外部模型或运行提交的脚本。
 - [运行核验环境](docs/runtime.md)只在 G12 实模检查时需要。该步骤目前使用 Windows x64、指定版本的 Cubism Core、ANGLE、FFmpeg 和 .NET Framework 编译器。未配置仍能做前面的练习。工具包不含 SDK 或绘图模型。角色原画、PSD 与运行模型另放在教学包。
-- 单张图里看不见的头型、衣褶和遮挡需要创作者判断。手册上的建议审查点由人执行。已有 v1.1 调度程序的强制条件维持原样，未合入逐关人工审核提案。
+- 单张图里看不见的头型、衣褶和遮挡需要创作者判断。手册上的建议审查点由人执行。本版增加屏幕按钮位置核对，未合入逐关人工审核提案。
 - 各版项目会锁定手册和执行代码。请保留原目录，使用本版另开项目。网页笔记、手册自查与正式审片记录分开保存。
 
 ## 继续阅读
 
 [完整目录与工具分工](docs/layout.md)　·　[验收规则](manual/视觉验收.md)　·　[文件格式](manual/工程证据.md)　·　[已知问题](docs/limitations.md)　·　[如何反馈与测试](CONTRIBUTING.md)　·　[依赖与授权范围](THIRD_PARTY_NOTICES.md)
 
-苔吟工作室 · 社区整理预览版 1.1.0-preview.2。原工作流 1.1，案例手册 1.0。独立制作项目，未随附官方软件。
+苔吟工作室 · 公开教学版 1.1.0。原工作流 1.1，案例手册 1.0。独立制作项目，未随附官方软件。

@@ -4,7 +4,13 @@
 
 做完这次练习，留下一份简短的判断。**原画能确认哪些形状？哪一处被挡住了？下一张最值得看的图是什么？** 只有一张立绘也可以开始。不必先做完整的 Live2D 模型。
 
-**没有自己的分层稿也可以跟做。** 从[教学包](teaching.md)中选赤镰流焰的 model 包，先只看 `03_Study/A_188.png`。写下第一步的答案，再直接到第四步载入 B 图。练习时可以试着预测下巴会落在哪里。
+**跟着 B 站第一期做第 188 帧练习**　下载[工作流便携包](https://github.com/juanmao233/live2d-workflow/releases/download/v1.1.0/live2d-workflow-1.1.0-deps.zip)和[赤镰流焰模型包](https://github.com/juanmao233/live2d-workflow/releases/download/v1.1.0/C008-RedMoon-V11-model.zip)，合计约 26 MiB。只做这次练习无需安装 Node.js、VTube Studio 或 Cubism。
+
+1. 两个 ZIP 分开完整解压。双击工具包里的 `00_从这里开始.html`。
+2. 从角色包的 `03_Study` 选 `A_188.png` 放入 A。先别看 B，猜一下下巴会落在哪里。
+3. 把同目录的 `B_188.png` 放入 B，拖动分界线，看额头、耳根和下巴。这里比较两张已有图片，不会自动去掉刘海或生成模型。
+
+A 为 720 × 720，B 为 480 × 480，适合比较轮廓和辨识度。想自己做图，从第一步开始。想试白山茶招手，请看[屏幕按钮和键盘对照](teaching.md#vts)。
 
 ## 第一步　先写下你的答案
 

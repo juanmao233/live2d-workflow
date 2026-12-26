@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {zipSync,unzipSync} from 'fflate';
-import {inspectAsset,verifyRuntimeMatch,verifyPsdPreview} from '../lib/assets.mjs';
+import {inspectAsset,verifyRuntimeMatch,verifyPsdPreview,checkScreenButtons} from '../lib/assets.mjs';
 
 // Optional local regression for the C008 V10 archive. Never scan neighbouring folders.
 const dir=process.env.L2D_C008_TEST;
@@ -24,6 +24,29 @@ const data={
   'data/rig.json':asJson({params:[{id:'angle'}],meshes:[{id:'m',verts:[[0,0],[0,1],[1,1]],uv:[[0,0],[0,1],[1,1]],tri:[[0,1,2]]}]})
 };
 const pack=a=>zipSync(a,{level:0});
+
+test('VTS 屏幕位只允许 -1 或 1 至 8，未分配的键可重复，键盘绑定不变',()=>{
+  const row=ScreenButton=>({Triggers:{Trigger1:'N5',ScreenButton}});
+  const keys=[-1,1,2,3,4,5,6,7,8,-1].map(row);
+  const original=structuredClone(keys);
+  assert.deepEqual(checkScreenButtons(keys),[]);
+  assert.deepEqual(keys,original);
+  assert.deepEqual(checkScreenButtons([row(5),row(-1),row(5)]),['重叠屏幕按钮 5']);
+  for(const bad of [0,-2,9,1.5,'-1','5',true,null,undefined]){
+    assert.throws(()=>checkScreenButtons([row(1),row(bad)]),/#2.*ScreenButton/);
+  }
+  assert.throws(()=>checkScreenButtons([{}]),/ScreenButton/);
+});
+
+// V10 used 0 for an unassigned button. Exercise the failure on the unchanged
+// archive, then use in-memory copies for the unrelated runtime checks below.
+function v10RuntimeFiles(){
+  const files=unzipSync(fs.readFileSync(sampleZip)),v='LiuYan/LiuYan.vtube.json';
+  const j=JSON.parse(Buffer.from(files[v]));
+  for(const h of j.Hotkeys)if(h.Triggers.ScreenButton===0)h.Triggers.ScreenButton=-1;
+  files[v]=asJson(j);
+  return files;
+}
 
 test('空白证据或仅扩展名不足以认定制作完成',t=>{
   const f=fixture(t)(Buffer.alloc(4096));
@@ -65,19 +88,21 @@ test('真实视频样本及单眼模型，拒绝截断视频和仅保留头部�
   for(const [f,kind]of [[clip,'video'],[moc,'moc']])assert.throws(()=>inspectAsset(write(fs.readFileSync(f).subarray(0,1024)),kind));
 });
 test('重压缩可以通过，复用同一路径和内容变动被退回',local,t=>{
-  const write=fixture(t),files=unzipSync(fs.readFileSync(sampleZip));
-  const sample=inspectAsset(sampleZip,'vtszip');
+  const write=fixture(t),files=v10RuntimeFiles();
+  assert.throws(()=>inspectAsset(sampleZip,'vtszip'),/ScreenButton/);
+  const checked=write(zipSync(files,{level:1}));
+  const sample=inspectAsset(checked,'vtszip');
   assert.deepEqual([sample.files,sample.parameters,sample.motions,sample.expressions],[25,77,8,9]);
   assert.equal(sample.modelSha256,inspectAsset(path.join(dir,'03_Rig/LiuYan/LiuYan.moc3'),'moc').sha256);
   const other=write(pack(files));
-  assert.deepEqual(verifyRuntimeMatch(sampleZip,other).runtimeSha256,sample.runtimeSha256);
-  assert.throws(()=>verifyRuntimeMatch(sampleZip,sampleZip),/独立包/);
+  assert.deepEqual(verifyRuntimeMatch(checked,other).runtimeSha256,sample.runtimeSha256);
+  assert.throws(()=>verifyRuntimeMatch(checked,checked),/独立包/);
   const v='LiuYan/LiuYan.vtube.json';
   const changed=write(pack({...files,[v]:asJson({...JSON.parse(Buffer.from(files[v])),Name:'changed'})}));
-  assert.throws(()=>verifyRuntimeMatch(sampleZip,changed),/重建前后内容不同/);
+  assert.throws(()=>verifyRuntimeMatch(checked,changed),/重建前后内容不同/);
 });
 test('运行包阻止纹理缺失、配置指错及参数失配',local,t=>{
-  const write=fixture(t),files=unzipSync(fs.readFileSync(sampleZip));
+  const write=fixture(t),files=v10RuntimeFiles();
   const check=(v,pattern)=>assert.throws(()=>inspectAsset(write(pack(v)),'vtszip'),pattern);
   const tex={...files};delete tex['LiuYan/textures/t01.png'];check(tex,/引用缺失/);
   const v='LiuYan/LiuYan.vtube.json',j=JSON.parse(Buffer.from(files[v]));
