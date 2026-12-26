@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Live2D 三道工序 · 从一张立绘开始</title>
+<link rel="stylesheet" href="ui/learn.css"><script defer src="ui/compare.js"></script></head>
+<body><main>
+<header><a class="brand" href="./00_从这里开始.html">Live2D <b> / </b> 三道工序</a><nav><a href="#try">关刘海练习</a><a href="#start">正式建项</a><a href="#contact">教学包与交流群</a><a href="manual/00_三道工序制作与验收.html">制作手册 ↗</a></nav></header>
+<section id="try" class="intro"><div><span class="mark">01　/　遮挡与角色辨识度</span>
+<h1>关掉刘海，<br>还是同一个人吗？</h1>
+<p>从分层稿导出两张同机位、同画布的图。A 保留头发，B 隐藏刘海与对应发影。用滑杆对照额头、耳根和下巴，看看哪些线条原先藏在头发下面。</p>
+<p class="hint">只有一张原画也可以先放入 A。请先写下哪些轮廓需要推断，再交给画师或 AI 制作 B。页面只显示你选的图片。</p>
+<div class="actions"><label class="pick">A　带发图<input type="file" id="inA" accept="image/png,image/jpeg"></label><label class="pick">B　撤发图<input type="file" id="inB" accept="image/png,image/jpeg"></label></div>
+<p class="meta" id="meta" role="status">本地读取 PNG / JPEG · 不上传 · 关闭页面后清空</p>
+</div>
+<div class="compare">
+<div class="toolbar"><strong>同位对照</strong><div><button id="dark">深底</button><button id="clear">清空图片</button></div></div>
+<div id="view">
+<div class="blank"><b>A　/　B</b><span>选择图片，或按顺序拖入两张</span><small>同画幅 · 同姿态 · 同机位</small></div>
+<div class="layer" id="before" hidden><img id="A" alt="A 带发"></div>
+<div class="layer" id="after" hidden><img id="B" alt="B 撤发"></div>
+<div class="divider" hidden></div></div>
+<div class="controls"><button id="onlyA" disabled>带发</button><input type="range" aria-label="撤发图显示比例" id="slider" value="50" min="0" max="100" disabled><button id="onlyB" disabled>撤发</button></div>
+</div></section>
+<section class="note"><div><span class="mark">观察记录</span><h2>先判断造型，再检查映射</h2>
+<p>额头是补全了，还是缩进了发际线？远侧脸颊在转头时还保留原画的神态吗？</p></div>
+<div><textarea id="finding" rows="3" aria-label="观察记录" placeholder="角度、看见的差异、希望保留的特征、回到哪一步检查"></textarea><div class="toolbar"><small>笔记独立保存，不写入正式验收。</small><button id="export">导出笔记 ↓</button></div></div></section>
+<section id="start"><span class="mark">02　/　正式建项</span><h2>用自己的角色走一遍流程</h2>
+<div class="steps">
+<article><b>01　检查环境</b><p>使用 Node.js 24。源码版先在根目录执行 <code>npm ci --ignore-scripts</code>。带 deps 的便携包已含依赖。</p><code>npm run selftest</code></article>
+<article><b>02　放入立绘</b><p>把一张正面全身图放进 inbox，运行下方命令。Windows 也可把文件拖到「启动.cmd」。</p><code>node flow.mjs start</code></article>
+<article><b>03　核对理解</b><p>到 runs 下的新项目，打开「审片.html」。把「交给AI.txt」交给能看图和执行命令的助手。先确认角色特征，再授权制作。</p><a href="docs/first-review.md">查看试做说明 ↗</a></article>
+</div></section>
+<section id="contact" class="study"><div><span class="mark">03　/　教学与技术支持</span><h2>跟着苔吟工作室一起做</h2>
+<p>白山茶与赤镰流焰的原画、PSD 和模型均开放教学使用。拿赤镰流焰模型包 <code>03_Study</code> 里的 A_188 和 B_188，试试第一期的撤发对照。</p>
+<a href="docs/teaching.md">教学包导览 ↗</a>　<a href="LICENSE.md">署名与使用许可 ↗</a></div>
+<div class="community"><strong>QQ 交流群　459478566</strong><p>进群填写工作室名字，两个字 <b>苔吟</b>。入群问答用于减少广告机器人。</p>
+<p>欢迎自由修改或集成，使用时请保留原作者署名。商用工作流功能发一封联络邮件即可，无需等待批准。</p>
+<span>商用联络与技术支持　</span><a href="mailto:18814373745@163.com">18814373745@163.com</a></div></section>
+<footer><span>苔吟工作室　 /　 工作流 1.1</span><a href="manual/00_三道工序制作与验收.html">工序与检查表</a><a href="docs/cases.md">白山茶与赤镰流焰</a><a href="manual/自动验收操作.md">命令与证据</a></footer>
+</main></body></html>

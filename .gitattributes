@@ -1,0 +1,10 @@
+# 原始字节参与项目校验，禁止检出时自动改换行符。
+* -text
+*.md diff
+*.csv diff
+*.mjs diff
+*.js diff
+*.html diff
+*.cs diff
+*.json diff
+*.cmd diff

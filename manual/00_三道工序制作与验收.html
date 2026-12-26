@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三道工序 · 制作与自查</title><link rel="stylesheet" href="../ui/learn.css"><script defer src="../ui/checks.js"></script>
+<style>
+header{position:sticky;top:0;background:var(--paper);z-index:1}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:5%}
+aside{align-self:start;position:sticky;top:96px;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;padding:14px 10px 12px 0}
+aside a{display:block;padding:4px 0;color:var(--ink)}section{scroll-margin-top:85px;border-bottom:1px solid var(--hair);padding:36px 0}
+blockquote{margin:20px 0;border-left:3px solid #b17b67;padding:12px 20px;background:#f2ece6}
+label{display:flex;gap:12px;align-items:baseline;padding:9px 0;cursor:pointer}
+label b, summary b, section small{font:600 14px/1.6 system-ui;color:var(--wine);white-space:nowrap}
+label:has(:checked){background:#edf1e9}input{accent-color:var(--wine)}
+summary{cursor:pointer}details{border-top:1px solid var(--hair);padding:9px 0}
+@media(max-width:900px){.layout{display:block}aside{position:static;max-height:unset}section{scroll-margin-top:120px}}
+@media print{aside{display:none}.layout{display:block}section{break-before:page;border:none}}
+</style></head><body><main>
+<header><a class="brand" href="../00_从这里开始.html">← 三道工序</a><nav><a href="#map">14 阶段</a><strong id="counter">0 / 45</strong><button id="export">导出自查表</button></nav></header>
+<div class="layout"><aside><a href="../00_从这里开始.html#contact">苔吟工作室 · 教学与交流 ↗</a><a href="#map">01　立项到签收</a><a href="#p02">02　三道工序，三份可退回的底稿</a>
+<a href="#p03">03　从原设和素体统一全身坐标</a>
+<a href="#p04">04　先判定发束归属，再画长线</a>
+<a href="#p05">05　用二分阴影说明体积</a>
+<a href="#p06">06　把生成样本配准回原件</a>
+<a href="#p07">07　独显、移开、复位、重开</a>
+<a href="#p08">08　让每一个动作都能独立复位</a>
+<a href="#p09">09　用裸头四栏判断误差在哪里</a>
+<a href="#p10">10　为会露出的面安排承接</a>
+<a href="#p11">11　先看身体转动，再开跟随</a>
+<a href="#p12">12　把日常睁眼和惊讶分开</a>
+<a href="#p13">13　用最少的细节交代接触</a>
+<a href="#p14">14　固定同一套输入，再比较结果</a>
+<a href="#p15">15　拿对文件，保留重做的路径</a>
+<a href="#p16">16　让新角色从一组小样起步</a></aside><div>
+<section id="map"><small>01　/　制作与自查　·　流程 1.1</small><h2>三道工序如何拆成 14 个阶段</h2>
+<p>展开阶段查看要交的文件键。手册沿用白山茶章节编号，每个勾选项标明检查编号和执行阶段。部分首件需要实件复核，未单列检查编号。</p>
+<blockquote>本页勾选只作临时笔记，关闭前请导出。正式验收从项目内的审片页查看。<a href="自动验收操作.md">操作手册</a>　<a href="03_新角色模板/00_新角色制作任务书.md">新角色模板</a></blockquote>
+<details><summary><b>G00</b>　确定原设与首件</summary><p>对照原画圈定三个必须保留的设计及禁改范围。写清设备、动作上限、材质边界、回退点与验收机位。三类首件要有问题和预期。</p><p>提交　<code>brief</code> <code>plan</code></p><p>检查　01、02、03、04、43、44</p></details>
+<details><summary><b>G01</b>　三组首件的结构与平涂</summary><p>眼或嘴、特征遮挡件、跨关节衣料先各做一个。登记同位原件、地标、路径和遮挡补底，检查默认姿态与移开前件。</p><p>提交　<code>line</code> <code>flat</code> <code>objects</code> <code>aligned</code> <code>hidden</code></p><p>检查　按本步的实件和独立判断复核</p></details>
+<details><summary><b>G02</b>　确认首件体积与投影</summary><p>沿已验收的原件画明暗。将照明、自身转折与跨件遮挡分别记录，关闭细节仍看得懂。</p><p>提交　<code>shadows</code> <code>self</code> <code>cast</code> <code>complete</code></p><p>检查　按本步的实件和独立判断复核</p></details>
+<details><summary><b>G03</b>　先看眼神和头肩</summary><p>逐件领取材质任务，引用已验二分和原始光色依据。仅采用允许区域。不改轮廓，验局部、组合、原设同位三栏。</p><p>提交　<code>painted</code> <code>portrait</code> <code>comparison</code> <code>art</code></p><p>检查　按本步的实件和独立判断复核</p></details>
+<details><summary><b>G04</b>　最小模型与回正</summary><p>独立小样先跑完开闭与复位、遮挡件转动、跨关节运动。逐组检查首帧、换件和复位，三组均通过才可扩批。</p><p>提交　<code>eye</code> <code>feature</code> <code>cloth</code> <code>eyeReplay</code> <code>featureReplay</code> <code>clothReplay</code> <code>results</code></p><p>检查　按本步的实件和独立判断复核</p></details>
+<details><summary><b>G05</b>　全身正式平涂</summary><p>核对素体和站姿。先分色与发流，再描精线、遮挡补底和按件平涂。只有此时才允许扩大到全身。</p><p>提交　<code>body</code> <code>flow</code> <code>line</code> <code>flat</code> <code>flatView</code> <code>objects</code> <code>reopen</code></p><p>检查　05、06、07、08、09</p></details>
+<details><summary><b>G06</b>　全身二分与发组</summary><p>依平涂确定全身到发群的明暗。每个主要投影必须有来源、受影物和消失条件。</p><p>提交　<code>shadows</code> <code>self</code> <code>cast</code> <code>complete</code> <code>lightReview</code></p><p>检查　10、11、12</p></details>
+<details><summary><b>G07</b>　分材质回装</summary><p>按件申请授权，先头肩后全身。每批绑定同位轮廓与二分、光色依据、采用区域和返回样本。核对明暗极性和跨批拼接。</p><p>提交　<code>painted</code> <code>portrait</code> <code>comparison</code> <code>art</code></p><p>检查　13、14、15</p></details>
+<details><summary><b>G08</b>　静态母稿交接</summary><p>独显、移开、组合、试摆复位及重开。核对可见图、补底和原始身份。冻结验收副本后再开始全身绑定。</p><p>提交　<code>paintPSD</code> <code>staticView</code> <code>reset</code> <code>clean</code> <code>reopen</code></p><p>检查　16、17、18</p></details>
+<details><summary><b>G09</b>　单眼与基础五官</summary><p>从静态副本另存运动件，按原组映射。先导出单眼，后验最小五官。查近闭眼交接及口型冲突。</p><p>提交　<code>mapping</code> <code>eye</code> <code>minimum</code> <code>replay</code> <code>controls</code></p><p>检查　19、20、21</p></details>
+<details><summary><b>G10</b>　裸头投影和遮挡</summary><p>先裸头四栏，后独立物件。核对支撑面、射线与父链，留出非关键角。反向检查露底和真孔。</p><p>提交　<code>projection</code> <code>vertex</code> <code>four</code> <code>occlusion</code></p><p>检查　22、23、24、25、26、27</p></details>
+<details><summary><b>G11</b>　动作、物理与跟踪</summary><p>先看主动作，逐轴扫端点和中间值，最后重新解算物理。验证急停、反向、回落、临界闭眼、表情清除与手袖。</p><p>提交　<code>model</code> <code>rig</code> <code>trace</code> <code>primary</code> <code>physics</code> <code>tests</code> <code>controls</code></p><p>检查　28、29、30、31、32、33、34、35、36</p></details>
+<details><summary><b>G12</b>　隔离复建与独立审片</summary><p>检查原画、静态母稿、无物理无表情的运行默认帧。运行文件按相对路径复建比对。结构、视觉、实机分栏，未测不可写通过。</p><p>提交　<code>neutral</code> <code>runtime</code> <code>rebuilt</code> <code>show</code> <code>rebuild</code> <code>recipe</code> <code>visual</code> <code>device</code> <code>experience</code> <code>source</code></p><p>检查　37、38、39、40、41、42、45</p></details>
+<details><summary><b>G13</b>　创作者签收</summary><p>停止生产，交给创作者按候选摘要决定采用或退回。未签收不得正式发布或安装。</p><p>提交　<code>approval</code></p><p>检查　按本步的实件和独立判断复核</p></details></section><section id="p02"><small>02　总览　/　交接标准　</small><h2>三道工序，三份可退回的底稿</h2><p>先确定这一轮要验证什么。前一道交付经过确认的结果，后一道另存副本继续制作。需要回修时，按问题发生的位置回到对应源件。</p>
+<p>1. <strong>设计到平涂</strong>　交付可独显、可重新组合的平涂 PSD、精线快照、发流分色和物件清单。原设负责辨识度，平涂母稿负责坐标和轮廓。</p>
+<p>2. <strong>平涂到细化</strong>　接收 V20，先审大明暗和发组，再做材质。交付 V28 静态 PSD、独显图、组合图、透明全身及逐件清理记录。</p>
+<p>3. <strong>细化到运行</strong>　从 V28 的副本整理运动件，补出被挡面，验证空间投影与动作。交付 V57 运行包、绑定源数据、输入轨迹和同机位回放。</p>
+<blockquote>白山茶的版号、尺寸、层数和输入阈值只记录这个案例。新角色按用途、运动范围和原画重新决定，沿用判断顺序。</blockquote>
+<label><input type="checkbox" value="01"><b>01 / G00</b><span>已确定日常机位、最大动作和使用场景</span></label>
+<label><input type="checkbox" value="02"><b>02 / G00</b><span>每道工序都有负责人、输入版本和交付位置</span></label>
+<label><input type="checkbox" value="03"><b>03 / G00</b><span>已区分静态母稿、可再制源和运行成品</span></label></section>
+<section id="p03"><small>03　工序一　/　01　定设计　</small><h2>从原设和素体统一全身坐标</h2><p>先选定最能代表角色的一张脸，再用正面素体核对全身。在穿上复杂服装前，确认肩、肘、腕、腰胯与脚底的位置。</p>
+<p>1. <strong>确定展示范围</strong>　分别看头像、半身和全身。写下角色最重要的三处特征、日常表情、最大转头与计划手势。把能遮脸、跨关节或露出背面的部件列到预检表。</p>
+<p>2. <strong>核对骨点与留白</strong>　在正面素体上标眼线、下颌、耳根、锁骨、肩肘腕、腰胯、膝踝与鞋底。叠回站姿，确认长裙下的重心、手与身体间的间隙。</p>
+<p>3. <strong>建立统一坐标</strong>　记录整身原点、裁框、工作倍率和回贴偏移。局部像素先除以工作倍率，再加裁框原点。用眼角、下巴和肩缝三处回装比对。</p>
+<blockquote>本例 PSD 为 6,875 × 13,750 px，RGB 8 位。头像裁框从 (1518, 175) 起，边长 3,762 px。预览边长 1,254 px，回贴时坐标乘 3 后加原点。</blockquote>
+<label><input type="checkbox" value="04"><b>04 / G00</b><span>原设和站姿各有唯一确认稿</span></label>
+<label><input type="checkbox" value="05"><b>05 / G05</b><span>遮住服装后关节仍能对齐</span></label>
+<label><input type="checkbox" value="06"><b>06 / G05</b><span>局部放大再回装，地标没有偏移</span></label></section>
+<section id="p04"><small>04　工序一　/　02　拆件　</small><h2>先判定发束归属，再画长线</h2><p>从发尖沿走势追到发根。临时分色只表示归属与遮挡，最终颜色仍取原设。同一束被前件挡住时，两段都保留在同一运动逻辑里。</p>
+<p>1. <strong>标注根、转折和尖端</strong>　统一按画面左右命名。标根部固定点、发流转折、遮挡处、出露处和自由端。若两种归属都说得通，把交叉处放大请主美圈定。</p>
+<p>2. <strong>分件描线与补底</strong>　先用少量锚点确定长轮廓，再添顺流渐细的内部线。每件保留底色、必要内纹和轮廓。移开前发、帽饰、围裙和袖口，补齐发根、耳廓、腕口与内衬。</p>
+<p>3. <strong>按件平涂与回读</strong>　关闭辅助色，切换白底、透明底、独显和组合。保存后重开，检查剪贴、路径、图层复合与默认显隐。精线另存快照，改线时记录同步范围。</p>
+<p>4. <strong>交付 V20</strong>　41 个大组中有 272 个物件，含 260 件带底色路径、12 件纯线。85 个发片和 6 个默认隐藏衬件已计入总数。</p>
+<blockquote>白山茶画右 CR01 从发旋越过额头，在斜刘海下延至脸颊。以 V17–V20 原设同位分组为准，早期分册保留描线方法。</blockquote>
+<label><input type="checkbox" value="07"><b>07 / G05</b><span>隐藏前件后长线和发束仍连续</span></label>
+<label><input type="checkbox" value="08"><b>08 / G05</b><span>独显可见遮挡底，默认分色关闭</span></label>
+<label><input type="checkbox" value="09"><b>09 / G05</b><span>两份 PSD、透明图和清单已核对</span></label></section>
+<section id="p05"><small>05　工序二　/　01　明暗　</small><h2>用二分阴影说明体积</h2><p>先让人看懂主光方向、哪一面转暗、谁挡住谁。每一块阴影都应能指出成因。去掉材质、高光和内纹后仍要读得懂。</p>
+<p>1. <strong>锁定三份依据</strong>　从 V20 读取形状与局部坐标，用经确认的二分稿确定影形，以最初头像判断肤色、发色与反光。白山茶的影形基准收敛在 V23。</p>
+<p>2. <strong>先全身，再分发群</strong>　对照平涂、仅自身暗面、仅投影、完整二分。先判头颅整块受光，再沿发束的翻面安排阴影。检查同一束被挡住的前后两段。</p>
+<p>3. <strong>按来源拆投影</strong>　记录投影来自谁、落到谁、何时消失。关掉遮挡物并单独查看受影物。让鬓发对脸、帽褶对发顶、手对手的投影具备独立调整条件。</p>
+<p>4. <strong>给局部定疏密</strong>　选眼尾、山茶、手和袖子先试一组。眼睛能承载丰富细节，手背可保留大块肤色和窄指侧影。缩回常用机位比较第一眼落点。</p>
+<blockquote>诊断顺序　发片出现横切阴影时，先分别关闭跨件投影和组内暗面。若阴影跨越多束却没有共同来源，回发组关系重排。</blockquote>
+<label><input type="checkbox" value="10"><b>10 / G06</b><span>能说清每块主影的光向或遮挡物</span></label>
+<label><input type="checkbox" value="11"><b>11 / G06</b><span>关闭材质后体积成立</span></label>
+<label><input type="checkbox" value="12"><b>12 / G06</b><span>移开投影来源后可单独处理影子</span></label></section>
+<section id="p06"><small>06　工序二　/　02　材质　</small><h2>把生成样本配准回原件</h2><p>每批只处理一类材质，先确认脸和头肩的风格，再扩至服装与全身。样本负责提供画法，采用范围由原件轮廓和图层关系决定。</p>
+<p>1. <strong>交给生成模型的材料</strong>　第一份输入给出当前物件的轮廓、二分和留白，第二份输入给出期望的光色。指定只改哪种材质、排除哪些邻件，保存提示词、输入、返回结果和采用区域。</p>
+<p>2. <strong>回装与补底</strong>　按原图坐标和倍率对齐样本，先查几处长轮廓。只取同件同面的可靠颜色，把发根、褶背和衣缘的颜色顺势延展。分别检查材质、光泽和色线。</p>
+<p>3. <strong>跨批拼接</strong>　长件跨图时保留重叠带、共用色样和几条跨界折线。并排看明度、冷暖、褶线方向与明暗极性。重开图层后再把整件缩到日常机位。</p>
+<p>4. <strong>处理杂色</strong>　依次看透明度、原始单件、回填、光泽与色线。白点仍不透明时，排除白底或邻件采样，局部恢复干净颜色。连续反光与花边真孔要保留。</p>
+<blockquote>白山茶胸衣的旧拼接线同时包含亮度突变和纵褶由暗变亮。单独压暗横带会留下断线。该经验已前移到每批拼接复查。</blockquote>
+<label><input type="checkbox" value="13"><b>13 / G07</b><span>原设、二分与回装结果同位比较</span></label>
+<label><input type="checkbox" value="14"><b>14 / G07</b><span>颜色变化没有跨越物件边界</span></label>
+<label><input type="checkbox" value="15"><b>15 / G07</b><span>分幅长件的纵褶和色温一致</span></label></section>
+<section id="p07"><small>07　工序二　/　03　静态交接　</small><h2>独显、移开、复位、重开</h2><p>对每个物件保留采用或保留原样的理由。只有独显、与邻件组合及整身三种尺度都正常，才把静态稿交给绑定。</p>
+<p>1. <strong>逐件检查</strong>　先在深浅底看边缘，再移开前件检查底图残影。局部修色后比较轮廓透明度及修复区外差异。V28 检查 272 件，其中 146 件局修，126 件保留。</p>
+<p>2. <strong>小幅试摆</strong>　在副本中将发束、手腕、袖组和裙下件轻摆。先关跨件投影再看补底，复位后按同背景、同尺寸比较导出。动作极限另在运行模型上测。</p>
+<p>3. <strong>重开与交接</strong>　交 V28 分层 PSD、透明全身、单件图、组合图、坐标索引和改动清单。记录未验证的最大动作和原生纹理精度。另存合层工作稿供第三道工序使用。</p>
+<blockquote>V28 留存 313 个组，含 272 个物件组，共 2,495 个内容层。272 个独显、35 个组合和 1 张透明全身共 308 个视图，透明度与 V27 一致。</blockquote>
+<label><input type="checkbox" value="16"><b>16 / G08</b><span>关前件看不到邻件残影</span></label>
+<label><input type="checkbox" value="17"><b>17 / G08</b><span>试摆复位与重开抽查通过</span></label>
+<label><input type="checkbox" value="18"><b>18 / G08</b><span>静态 PSD、坐标和清理清单可追溯</span></label></section>
+<section id="p08"><small>08　工序三　/　01　运动分件　</small><h2>让每一个动作都能独立复位</h2><p>准备工作稿时，按会不会相对运动、会不会独立显隐、是否需要不同遮挡顺序来决定合层。把第一只眼睛当作完整流程的小样。</p>
+<p>1. <strong>减轻工程负担</strong>　同一物件中始终同步的底色、光泽和色线可在副本中合并。保留独立眼睑、前发、活动折面、跨件投影和替换件。记录从原组到运动件的对照。</p>
+<p>2. <strong>眼白、虹膜与睫束</strong>　补全被挡虹膜，用眼白范围裁切。分开小瞳、主高光、下缘反光、睑影、睫根、外翼和尖端。前发置于眼眉之前，保持眼球与睫毛各自的空间深度。</p>
+<p>3. <strong>测开闭和表情冲突</strong>　先压缩眼缝，再在临闭时切换普通闭眼或笑闭。停在阈值两侧查重影、漏白和消失。单眼、双眼和特殊瞳分开测，再清空所有表情。</p>
+<p>4. <strong>做连续嘴和替换件</strong>　拆唇线、口腔、舌与牙，用口腔限制可见区。分别扫开度、嘴角和口型选择，再接入微笑及发音。每次只留一个有效口型，闭口时检查口内残留。</p>
+<blockquote>先导出最小运行包。固定输入时仍出错，查参数、关键形和显隐。固定输入正确而面捕出错，再排查实际输入范围、平滑、表情覆盖和热键。</blockquote>
+<label><input type="checkbox" value="19"><b>19 / G09</b><span>合层表可查回原件</span></label>
+<label><input type="checkbox" value="20"><b>20 / G09</b><span>近闭眼无双线，睁眼和视线可分侧控制</span></label>
+<label><input type="checkbox" value="21"><b>21 / G09</b><span>口型、表情及清除动作可以复位</span></label></section>
+<section id="p09"><small>09　工序三　/　02　空间投影　</small><h2>用裸头四栏判断误差在哪里</h2><p>隐藏头发、帽子、饰品和发影，关闭表情、物理与身体运动。固定视线和相机，先单扫偏航、俯仰，再做组合角与留出的中间角。</p>
+<p>1. <strong>建立空间依据</strong>　用正面地标拟合头面、眼眶和耳根，记录推定的深度、相机与旋转中心。三维素体轮廓已经失真时，先改曲面，避免将错误带入全部关键形。</p>
+<p>2. <strong>给原画点找落点</strong>　把原件局部顶点换回全图，沿相机射线找到指定支撑面。记录原 UV、命中三角形和透视校正后的重心权重。旋转支撑面后，将同一点投回画面。</p>
+<p>3. <strong>写回关键形</strong>　按父级逆变换将目标位置还原为局部坐标。固定根部与共享缝线，给自由边独立余量。转动已经由父级承担时，子件只写剩余差值。</p>
+<p>4. <strong>按栏定位返修</strong>　第一、二栏不自然，查厚度、支点和表面归属。第二栏正确而第三栏挤压，查采样、父链或插值。第四栏用于判断本次改变是否真的改善原问题。</p>
+<blockquote>本例用横向 7 点、纵向 5 点拟合裸头。第二、三栏吻合能证明拟合精度，单张正视图推测出的深度仍要由人审查。</blockquote>
+<label><input type="checkbox" value="22"><b>22 / G10</b><span>相机、原 UV 和点位对应关系可查</span></label>
+<label><input type="checkbox" value="23"><b>23 / G10</b><span>横转、抬低头、四角及中间角均已看过</span></label>
+<label><input type="checkbox" value="24"><b>24 / G10</b><span>正面复位，父子转动没有重复</span></label></section>
+<section id="p10"><small>10　工序三　/　03　独立透视　</small><h2>为会露出的面安排承接</h2><p>同一块画面在两个角度下露出不同的物件，就要分别描述前景、承托层和允许透空的区域。优先补相对运动会揭开的范围。</p>
+<p>1. <strong>看空间关系决定拆法</strong>　同一平面、同一运动可共用网格。刚性饰件沿局部切面放置。绕头、折回或相互遮挡的结构分别建面。固定边共享位置，自由边按自己的深度转动。</p>
+<p>2. <strong>按六组检查头部</strong>　头部、头发、帽体、褶边、蕾丝、花朵依次单显。帽体分前后体积，褶边标出缝线、峰、谷与回折内面。蕾丝有自己的支撑带，保留绣纹的真实镂空。</p>
+<p>3. <strong>按症状修复</strong>　接缝随角度张开，先核对共享顶点。实物背面缺失，补底或回折面。错露旧花纹，清理底层残印。透过孔洞应看见帽布时，只补后面的帽布。</p>
+<p>4. <strong>验证补画宽度</strong>　在极限和反向姿势量出最大揭露范围，记录单位与所需余量。切换深浅底，移开前件，再打开全层。确认发缝、内壁、真孔与背景各有归属。</p>
+<blockquote>白山茶的两束长鬓来自耳前。V56 上段在耳前、脸底之后，下段留在肩前和前臂之后。分段共享切口顶点和 UV，转头时根部更稳。</blockquote>
+<label><input type="checkbox" value="25"><b>25 / G10</b><span>物件清单写明固定边、父件与自由端</span></label>
+<label><input type="checkbox" value="26"><b>26 / G10</b><span>所有揭露位置都有预期后层或明确透空</span></label>
+<label><input type="checkbox" value="27"><b>27 / G10</b><span>反向转动、深浅底及原位均通过</span></label></section>
+<section id="p11"><small>11　工序三　/　04　全身联调　</small><h2>先看身体转动，再开跟随</h2><p>以骨点和缝线约束衣服。让动作者的重心、肩肘腕和衣料各承担明确的一段运动。三轮测试分别看主动作、有效行程和物理响应。</p>
+<p>1. <strong>躯干与上衣</strong>　先稳住脚底和腰节，再看腰胯、胸腔、肩带和颈部相对转动。领口包住颈根，抬头看下颌线的收束。胸衣贴胸腔，纽扣沿局部切线保持厚度。</p>
+<p>2. <strong>手臂与下装</strong>　从肩到肘再到腕，分配抬臂、转腕与回落。肩胸参与举手，肘部保留必要叠压。腰封作为围裙和外裙的共同起点，各裙层的深度及自由边分别控制。</p>
+<p>3. <strong>分轮回放</strong>　第一轮锁物理，检查主动作。第二轮逐轴扫端点、中间值和组合，定位穿插。第三轮移除预写的物理输出，重新解算跟随，检查急停、反转与回正。</p>
+<p>4. <strong>保留可比较的证据</strong>　固定镜头看全身，再放大关节。记录新增控制轴。V55 三栏片中右两栏分别为 V54 和 V55，右侧多五项输入，判断单轴贡献时需另做单测。</p>
+<blockquote>本例双腿和鞋沿用组合件，适用于已验证站姿。如下一位角色需要走路、坐下或独立抬腿，立项时就要拆分髋、膝、踝与鞋，并重新规划遮挡底。</blockquote>
+<label><input type="checkbox" value="28"><b>28 / G11</b><span>颈领、肩胸、腰胯与衣装运动有层次</span></label>
+<label><input type="checkbox" value="29"><b>29 / G11</b><span>发根和衣料固定边不漂移</span></label>
+<label><input type="checkbox" value="30"><b>30 / G11</b><span>关闭和开启物理的结果分别保存</span></label></section>
+<section id="p12"><small>12　工序三　/　05　实机映射　</small><h2>把日常睁眼和惊讶分开</h2><p>保留画师设定的自然睁眼，给更大的眼睑开度留出空间。单眼眨动与双眼惊讶分开处理。下列数值属于白山茶的首套输入曲线。</p>
+<p>1. <strong>先对左右和驱动来源</strong>　按观众视角标 SL、SR。画左眼对应角色右眼，由 ParamEyeROpen 驱动。分别测试闭眼、扫视和高光位置，再将前发与耳前鬓发放回。</p>
+<p>2. <strong>普通开合</strong>　EyeOpen 输入 0.14–0.88 映射至模型开度 0–2。低于约 0.221 进入闭眼，0.51–0.665 处于自然开度附近。区间需按实际表演者重测。</p>
+<p>3. <strong>惊讶与视线</strong>　双眼同时超过约 0.665 后逐步缩瞳。双眼输入 0.88 时，虹膜与小瞳宽度分别约为常态的 79% 与 62%。另测单眼闭合、近远注视、侧转回眸和特殊瞳。</p>
+<p>4. <strong>检查驱动冲突</strong>　保留运动曲线与参数范围的对照。开度上限变化时，连同眼白、睫毛、遮罩、层序和演示动作一起回归。白山茶本轮按开度判断，未引入速度触发。</p>
+<blockquote>V55.1 修订了三个动作的屏幕按钮配置，并入 V56 与 V57。核对原始输入、模型响应和表情开关时分开记录。固定轨迹回放不包含真人追踪噪声。</blockquote>
+<label><input type="checkbox" value="31"><b>31 / G11</b><span>自然睁眼有余量，单眼闭合不误缩瞳</span></label>
+<label><input type="checkbox" value="32"><b>32 / G11</b><span>近远注视、回眸与眼内高光已比较</span></label>
+<label><input type="checkbox" value="33"><b>33 / G11</b><span>输入映射和热键清单与最终包一致</span></label></section>
+<section id="p13"><small>13　工序三　/　06　交付修整　</small><h2>用最少的细节交代接触</h2><p>交付前先在日常机位判断视觉重心，再放大追查接缝。V57 将胸衣合色、手部简化与肘部拼接分别落实到贴图、遮罩和运动层。</p>
+<p>1. <strong>胸衣合色</strong>　整片校正明度、色温和纵褶明暗，回贴原 UV。保留原扣带、纽扣和蕾丝。把同样的检查前移到工序二的每次跨图拼接。</p>
+<p>2. <strong>七张手势素材</strong>　左右垂手、左右交叠手、抚胸、翻掌过渡、招手统一肤色。去掉筋腱、甲面高光与连续油亮质感，指侧留一层窄影。</p>
+<p>3. <strong>让袖口压住手腕</strong>　两侧上臂与前臂沿用共同肘点。复制上臂袖褶在前臂范围内过渡，抬手时减弱。每个有效手件接收对应袖口投影，双手交叠时再开前手投影。</p>
+<p>4. <strong>按动作验证</strong>　垂手、交叠、手抚胸前、转腕招手逐段复位。慢放换件时刻，查重影、穿层和断腕。再以正常速度看轮廓、衣褶和角色视线主次。</p>
+<blockquote>V57 增加两片肘部过渡与八片接触阴影，只更新 tex_04 的指定区域。V28 静态母稿保持原貌。后续若修改手型，应同步检查投影、遮罩和切换时刻。</blockquote>
+<label><input type="checkbox" value="34"><b>34 / G11</b><span>纵褶连续，轮廓和扣带未改</span></label>
+<label><input type="checkbox" value="35"><b>35 / G11</b><span>只显示当前手型及相应投影</span></label>
+<label><input type="checkbox" value="36"><b>36 / G11</b><span>弯肘、回落和腕口过渡均完成原速复查</span></label></section>
+<section id="p14"><small>14　交付　/　01　验收记录　</small><h2>固定同一套输入，再比较结果</h2><p>一次比较只改变一项。记录版本、机位、输入、帧率、物理状态和起始帧。把结构错误、设备差异和审美取舍分别登记。</p>
+<p>1. <strong>静态与网格</strong>　检查原位、极限、停顿、反向和未参与拟合的角度。逐帧看网格翻转、塌缩、遮挡顺序和同侧手件数量。发现异常先查原图、空间面，再查关键形插值。</p>
+<p>2. <strong>本例的两组记录</strong>　眼部与原功能回归 2,121 个采样。手袖 2,286 个采样，含 684 个原动作采样、720 个展示帧和 882 个组合姿势。两组可有重合，分别报告。</p>
+<p>3. <strong>记录能证明的范围</strong>　手袖采样在投影后按 8 个设计像素间距检查不透明区重叠，未检出完全分离。局部是否贴合仍看回放。眼部曲线、鬓发接缝、网格和显隐均有独立记录。</p>
+<p>4. <strong>设备与使用者</strong>　实际设备检查模型切换、摄像头标定、边说边眨眼、动作叠加和清除。5 招手，6 抚胸，9 松手与交叠，D、C、W 保持手势，0 清除表情。以实际快捷键配置为准。</p>
+<blockquote>工程路径已由创作者确认。档案分别保留离线测量和安装时的文件校验。没有把本次封盘写成一次新的真人实机测试。</blockquote>
+<label><input type="checkbox" value="37"><b>37 / G12</b><span>输入轨迹与版本可重放</span></label>
+<label><input type="checkbox" value="38"><b>38 / G12</b><span>结构结果和视觉判断分栏保存</span></label>
+<label><input type="checkbox" value="39"><b>39 / G12</b><span>已记录目标设备的实测范围与未测项</span></label></section>
+<section id="p15"><small>15　交付　/　02　源件与版本　</small><h2>拿对文件，保留重做的路径</h2><p>选择与下一次修改相匹配的文件。以下以白山茶的本地封盘记录为例。自己的项目需分别存放制作母稿、再制源、运行包和历史分件。</p>
+<p>1. <strong>改线与改色</strong>　01_分层平涂 保留 V20 两份 PSD、分色和清单。02_分件细化 保留 V28 PSD、逐件记录及审图依赖。05_历史制作依据 按版号收录眼口、服装、投射和合层案例。</p>
+<p>2. <strong>改绑定或再制</strong>　03_运行源 保存 rig57.json、V56 输入、V57 修订素材、脚本、既有导出器及复建记录。在副本内运行复建验证.ps1。正式交付完成后，任何修改都另存版本。</p>
+<p>3. <strong>运行交付</strong>　04_运行交付 中的 Camellia57_VTS.zip 内含一个模型目录。检查 model3、moc3、cdi3、physics3、vtube、图标、图集、表情及动作的相对引用。先备份本机自定义配置。</p>
+<p>4. <strong>本轮签收依据</strong>　运行包有 276 个 ArtMesh、75 个参数、6 张图集、21 个表情、11 个动作、14 组热键和 28 组物理。隔离副本重建的 44 个运行文件与正式包逐一匹配。</p>
+<p>5. <strong>明确编辑边界</strong>　V44 的 .cmo3 只作历史编辑样本。V57 的再制入口是绑定数据与构建链，当前无同版 .cmo3。若委托方需要编辑器源工程，立项时单列并在目标软件验证。</p>
+<blockquote>复建范围从 V56 已有绑定与 V57 修订输入开始。原画创作、空间造型和审稿保留阶段源件与记录，不能据此承诺从一张新原画自动得到同等成品。</blockquote>
+<label><input type="checkbox" value="40"><b>40 / G12</b><span>静态、绑定、运行三类入口均已标明</span></label>
+<label><input type="checkbox" value="41"><b>41 / G12</b><span>隔离复建与运行包文件清单一致</span></label>
+<label><input type="checkbox" value="42"><b>42 / G12</b><span>交付范围和编辑需求已分别确认</span></label></section>
+<section id="p16"><small>16　复用　/　下一位角色　</small><h2>让新角色从一组小样起步</h2><p>沿用已验证的动作关系，先验证新角色最独特的结构。用成品机位审一次，再决定哪些细节值得扩到全身。</p>
+<p>1. <strong>立项先写一页</strong>　确定用途、常用裁幅、人物性格、动作上限、设备、交付格式以及最需要观众注意的位置。圈定三项必须保留的设计，选定一种最容易失败的动作。</p>
+<p>2. <strong>先完成一段完整链路</strong>　推荐先做头肩、一个特征饰件和一组跨关节的衣料。依次完成分色平涂、二分与材质、拆件投影、最小运行和回放。确认坐标、风格及运动都成立再扩批。</p>
+<p>3. <strong>哪些经验能沿用</strong>　T 恤可沿用胸腔与肩缝关系。换成百褶裙时，先定义腰口、褶峰、褶谷、内面和裙摆自由边。选一组褶测试转向和回落，再决定相邻褶能否共用同一控制。</p>
+<p>4. <strong>人和 AI 各交什么</strong>　AI 负责候选、配准、批量处理、参数扫描、同输入回放和异常清单。创作者决定物件归属、情绪意图、画面疏密、动作节奏及取舍。歧义处只提一个明确选择。</p>
+<p>5. <strong>艺术审片如何留经验</strong>　保留基线 A，只改一个因素得到 B。先原速盲看，再看问题帧，最后换方向或用未看过的动作验证。写下选择、理由、适用对象和不适用情况。未采用版本独立保存。</p>
+<blockquote>示例　希望招手显得克制，就保持手型、头部和肩胸不变，只比较转腕幅度。若发现手腕断开，返回工序三。若两者都连贯，按角色气质选用。</blockquote>
+<label><input type="checkbox" value="43"><b>43 / G00</b><span>已选定首件范围与最难动作</span></label>
+<label><input type="checkbox" value="44"><b>44 / G00</b><span>记录了必须保留项和唯一变量</span></label>
+<label><input type="checkbox" value="45"><b>45 / G12</b><span>采用条件、例外和回退版已写入经验表</span></label></section></div></div></main></body></html>

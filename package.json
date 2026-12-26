@@ -1,0 +1,26 @@
+{
+  "name": "live2d-workflow",
+  "version": "1.1.0-preview.2",
+  "private": true,
+  "author": "苔吟工作室 <18814373745@163.com>",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node flow.mjs start",
+    "test": "node --test test/*.test.mjs",
+    "doctor": "node flow.mjs doctor",
+    "selftest": "node tools/selftest.mjs",
+    "guide": "node scripts/guide.mjs",
+    "verify": "node scripts/check.mjs",
+    "bundle": "node scripts/bundle.mjs"
+  },
+  "dependencies": {
+    "pngjs": "7.0.0",
+    "jpeg-js": "0.4.4",
+    "fflate": "0.8.2"
+  },
+  "description": "Live2D 三道工序的本地任务、同位核对、证据与审片工具"
+}
