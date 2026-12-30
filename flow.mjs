@@ -10,10 +10,12 @@ import {stateInfo,report,task,checkSubmit,reviewPacket,review,rollback,accept,re
 import {issue,receive,discard} from './lib/material.mjs';
 import {compareImages,imageInfo} from './lib/vision.mjs';
 import {inspectAsset} from './lib/assets.mjs';
+import {inspectDrawing} from './lib/drawing.mjs';
 import {nativeDoctor} from './lib/native.mjs';
 
 const help=`Live2D · 白山茶 V57 工序调度
 node flow.mjs start [立绘.png 或目录] [--portrait 头像.png] [--name 版本名] [--authority 外部签审目录]
+node flow.mjs check-art art.json | check-trial trial.json    仅只读检查，不放行
 node flow.mjs doctor | list | compare 原图 候选图 --mode structure | inspect 文件 --kind psd
 在生成的项目目录执行 node run.mjs 加以下命令，也可用 node flow.mjs 在根目录加 --run 项目名
   read --by Maker          读册并领取本身份核验题
@@ -121,6 +123,7 @@ export function execute(argv,local){
  if(cmd==='help')return help;
  if(cmd==='doctor')return {node:process.version,engine:policy(),stages:stages.length,checks:Object.keys(checks).length,core:nativeDoctor(),note:'工作流不附带图像生成模型、PSD 编辑器、Cubism Core 或摄像头。制作能力另用首件验证。'};
  if(cmd==='list')return stages;
+ if(cmd==='check-art'||cmd==='check-trial'){need(args.length===1,'只接受一个记录文件');return inspectDrawing(args[0],cmd==='check-trial')}
  if(cmd==='compare'){const data=compareImages(args[0],args[1],{mode:o.mode||'structure'});return data}
  if(cmd==='inspect')return inspectAsset(args[0],o.kind);
  if(cmd==='start'){need(!local,'项目内不应创建其他项目');need(args.length<=1,'start 仅接受一个输入目录或立绘文件');return init(args[0],o)}

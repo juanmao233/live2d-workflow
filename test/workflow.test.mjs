@@ -4,7 +4,7 @@ import os from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';
 import {init,execute} from '../flow.mjs';
-import {samples} from './fixtures.mjs';
+import {samples,prepFiles,drawingRecord} from './fixtures.mjs';
 import {stages,allIds} from '../lib/contract.mjs';
 import {read,put,load,safe} from '../lib/state.mjs';
 const words=['各跑完','可靠区域','采用区域','发梢追踪','最早偏离','平涂和原件','父子链','临界值两侧','固定轨迹和设备','工艺例外'];
@@ -22,17 +22,18 @@ function create(t,authority=false){
  const files=samples(tmp),input=files.ref,opts={name:'TEST',authority:authority?ext:null};
  const state=init(input,opts,storage),root=state.root;const run=(...args)=>execute(args,root);return {state,input,files,opts,storage,root,run,tmp,ext};
 }
-function scope({root,run}){
+function scope({root,run,files}){
  learn(root,'P');learn(root,'R');const {directory:d}=run('next','--by','P');
  const f=path.join(d,'submission.json'),s=read(f);Object.assign(s,{approach:'原图与单件逐项比对测试',differences:'本轮使用原设坐标验证单元测试'});put(f,s);
  const p=read(path.join(d,'plan.json'));
  for(const k of ['purpose','dailyCamera','device','actionLimit','hardestMotion'])p[k]='测试观察 '+k;
  for(const k of Object.keys(p.tools))p.tools[k]='单测 '+k;
  p.noChange=['眼睛轮廓','衣料体积','头顶发饰'];
- p.pilots.forEach(i=>Object.assign(i,{test:'手势回正',expected:'原位无重影',rollback:'回平涂'}));
+ p.pilots.forEach(i=>Object.assign(i,{basis:'原设眼角',occlusion:'补下层遮挡',decision:'保留走向',test:'手势回正',expected:'原位无重影',rollback:'回平涂'}));
  p.regions[0].box=[.28,.01,.42,.28];p.regions[1].box=[.24,.01,.44,.26];p.regions[2].box=[.13,.26,.71,.55];
  p.anchors.forEach((a,i)=>a.xy=[.4,.14+.03*i]);
  put(path.join(d,'plan.json'),p);
+ prepFiles(d,files);s.assets.flowGuide='flowGuide.jpg';put(f,s);put(path.join(d,'art.json'),drawingRecord());
  put(path.join(d,'brief.md'),'仅限单元测试。此文本用于自动验证工序程序的逻辑，不构成任何真实艺术生产、审批、签收或真实测试证明。');
  return run('submit','--by','P')
 }

@@ -27,3 +27,12 @@ export function samples(directory){
   other:pixels(directory,'other.jpg',[[c,a,c,a],[a,a,c,c],[a,c,a,c],[a,c,c,a]],{jpegQuality:95})
  }
 }
+
+export function drawingRecord(){
+ return {body:'body.png',face:'face.jpg',board:'board.png',overlay:'overlay.png',
+ bodyNotes:'TEST body',faceNotes:'TEST face',items:[{id:'Hair',file:'study.png',visible:'TEST line',inferred:'TEST root',decision:'TEST keep',
+ crop:[0,0,3,2],target:[1,1,4,3],scale:1,anchors:[{name:'A',src:[0,0],dst:[1,1]},{name:'B',src:[2,1],dst:[3,2]}]}]};
+}
+export function prepFiles(d,files){
+ for(const [name,key] of Object.entries({'body.png':'solid','face.jpg':'jpeg','board.png':'ref','overlay.png':'changed','study.png':'narrow','flowGuide.jpg':'other'}))fs.copyFileSync(files[key],path.join(d,name));
+}

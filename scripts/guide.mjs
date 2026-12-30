@@ -42,7 +42,7 @@ summary{cursor:pointer}details{border-top:1px solid var(--hair);padding:9px 0}
 </style></head><body><main>
 <header><a class="brand" href="../00_从这里开始.html">← 三道工序</a><nav><a href="#map">14 阶段</a><strong id="counter">0 / 45</strong><button id="export">导出自查表</button></nav></header>
 <div class="layout"><aside><a href="../00_从这里开始.html#contact">苔吟工作室 · 教学与交流 ↗</a><a href="#map">01　立项到签收</a>${index.join('\n')}</aside><div>
-<section id="map"><small>01　/　制作与自查　·　流程 1.1</small><h2>三道工序如何拆成 14 个阶段</h2>
+<section id="map"><small>01　/　制作与自查　·　流程 1.2 候选</small><h2>三道工序如何拆成 14 个阶段</h2>
 <p>展开阶段查看要交的文件键。手册沿用白山茶章节编号，每个勾选项标明检查编号和执行阶段。部分首件需要实件复核，未单列检查编号。</p>
 <blockquote>本页勾选只作临时笔记，关闭前请导出。正式验收从项目内的审片页查看。<a href="自动验收操作.md">操作手册</a>　<a href="03_新角色模板/00_新角色制作任务书.md">新角色模板</a></blockquote>
 ${stageRows}</section>${body}</div></div></main></body></html>\n`;
