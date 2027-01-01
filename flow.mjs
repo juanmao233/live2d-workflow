@@ -10,12 +10,17 @@ import {stateInfo,report,task,checkSubmit,reviewPacket,review,rollback,accept,re
 import {issue,receive,discard} from './lib/material.mjs';
 import {compareImages,imageInfo} from './lib/vision.mjs';
 import {inspectAsset} from './lib/assets.mjs';
-import {inspectDrawing} from './lib/drawing.mjs';
+import {inspectDrawing,penMap} from './lib/drawing.mjs';
+import {penFile} from './lib/pen.mjs';
+import {scanInk} from './lib/pen-scan.mjs';
 import {nativeDoctor} from './lib/native.mjs';
 
 const help=`Live2D · 白山茶 V57 工序调度
 node flow.mjs start [立绘.png 或目录] [--portrait 头像.png] [--name 版本名] [--authority 外部签审目录]
 node flow.mjs check-art art.json | check-trial trial.json    仅只读检查，不放行
+node flow.mjs pen-scan 小样.png 左 上 右 下 行距   读取黑线所在的原图坐标
+node flow.mjs pen-map art.json 小样ID   重算第三讲回装画布、对照图与勾线原点
+node flow.mjs pen 零件.json [补点表.json]    另存 Photoshop 勾线脚本，需在编辑器运行并复核
 node flow.mjs doctor | list | compare 原图 候选图 --mode structure | inspect 文件 --kind psd
 在生成的项目目录执行 node run.mjs 加以下命令，也可用 node flow.mjs 在根目录加 --run 项目名
   read --by Maker          读册并领取本身份核验题
@@ -124,6 +129,9 @@ export function execute(argv,local){
  if(cmd==='doctor')return {node:process.version,engine:policy(),stages:stages.length,checks:Object.keys(checks).length,core:nativeDoctor(),note:'工作流不附带图像生成模型、PSD 编辑器、Cubism Core 或摄像头。制作能力另用首件验证。'};
  if(cmd==='list')return stages;
  if(cmd==='check-art'||cmd==='check-trial'){need(args.length===1,'只接受一个记录文件');return inspectDrawing(args[0],cmd==='check-trial')}
+ if(cmd==='pen-scan'){need(args.length===6,'参数为 PNG 左 上 右 下 行距');return scanInk(args[0],args.slice(1,5).map(Number),Number(args[5]))}
+ if(cmd==='pen-map'){need(args.length===2,'请指定回装表和小样ID');return penMap(...args)}
+ if(cmd==='pen'){need(args.length===1||args.length===2,'请指定一个零件坐标文件，可追加一份补点表');return penFile(...args)}
  if(cmd==='compare'){const data=compareImages(args[0],args[1],{mode:o.mode||'structure'});return data}
  if(cmd==='inspect')return inspectAsset(args[0],o.kind);
  if(cmd==='start'){need(!local,'项目内不应创建其他项目');need(args.length<=1,'start 仅接受一个输入目录或立绘文件');return init(args[0],o)}

@@ -1,6 +1,13 @@
 # Live2D 三道工序
 
-> **稳定版 [v1.1.0](https://github.com/juanmao233/live2d-workflow/releases/tag/v1.1.0)　·　教学预发布版 [v1.2.0-rc.2](https://github.com/juanmao233/live2d-workflow/releases/tag/v1.2.0-rc.2)**　已有 Camellia 项目保留原环境。新工具另解压到独立目录。
+> **稳定版 [v1.1.0](https://github.com/juanmao233/live2d-workflow/releases/tag/v1.1.0)　·　教学预发布版 [v1.2.0-rc.3](https://github.com/juanmao233/live2d-workflow/releases/tag/v1.2.0-rc.3)**　已有 Camellia 项目保留原环境。新工具另解压到独立目录。
+
+## 白山茶第 4 讲 · 从高清线稿到分层平涂
+
+**关掉右肩前的两束头发，花边肩带还完整吗？** 下载 [Camellia-EP04-Study.zip](https://github.com/juanmao233/live2d-workflow/releases/tag/v1.2.0-rc.3)，解压后先读「00_先看这里.txt」。在「04_工程对照」里对比两张右肩图，或打开「右肩分件.psd」的副本，给滚边单独换一次颜色。
+
+- **跟着做**　用包内 7 张起始图和 8 段指令，先画完整上衣，再从同一张图取出胸襟、两条肩带和立领。详见[第 4 讲使用步骤](docs/teaching.md#ep04)。
+- **想试钢笔工具**　另取本期便携包，先看[钢笔勾线与分层平涂](manual/04_钢笔勾线与分层平涂.md)。命令可读取黑线交点、计算位置和生成 Photoshop 脚本。换角色要重新判断发流和遮挡。
 
 ## 白山茶第 3 讲 · 一绺头发画大了，放回去怎么对不上？
 
@@ -105,4 +112,4 @@ node flow.mjs audit --run FaceStudy01
 
 [完整目录与工具分工](docs/layout.md)　·　[验收规则](manual/视觉验收.md)　·　[文件格式](manual/工程证据.md)　·　[已知问题](docs/limitations.md)　·　[如何反馈与测试](CONTRIBUTING.md)　·　[依赖与授权范围](THIRD_PARTY_NOTICES.md)
 
-苔吟工作室 · 工作流 1.2.0-rc.2 候选版。原工作流 1.1，案例手册 1.0。独立制作项目，未随附官方软件。
+苔吟工作室 · 工作流 1.2.0-rc.3 候选版。原工作流 1.1，案例手册 1.0。独立制作项目，未随附官方软件。

@@ -5,7 +5,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
 import {samples,pixels,prepFiles,drawingRecord} from './fixtures.mjs';
-import {checkArt,checkTrial,place,inspectDrawing,trialTemplate} from '../lib/drawing.mjs';
+import {checkArt,checkTrial,place,inspectDrawing,trialTemplate,penMap} from '../lib/drawing.mjs';
 
 function setup(t){
  const d=fs.mkdtempSync(path.join(os.tmpdir(),'l2d-study-'));
@@ -28,6 +28,10 @@ test('绘制依据可共用大图，不可缺少备注、复用裁框或拿别�
  const {d,get}=setup(t),file=path.join(d,'art.json'),a=drawingRecord();
  fs.writeFileSync(file,JSON.stringify(a));
  assert.equal(inspectDrawing(file).result.placements.length,1);
+ const p=penMap(file,a.items[0].id),it=a.items[0];
+ assert.deepEqual(p.place.offset,[it.target[0]-it.crop[0]*it.scale,it.target[1]-it.crop[1]*it.scale]);
+ assert(p.size.every(Number.isFinite));assert.equal(p.overlay,a.overlay);
+ assert.throws(()=>penMap(file,'NotAValidSample'),/没有这件/);
  assert.deepEqual(fs.readdirSync(d).filter(x=>x.endsWith('.json')),['art.json']);
  assert.throws(()=>checkArt({...a,bodyNotes:''},get),/bodyNotes/);
  assert.throws(()=>checkArt({...a,overlay:a.board},get),/复用/);
